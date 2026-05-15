@@ -1,0 +1,32 @@
+
+<div class="marques-container">
+  <div class="card">
+    <h2>Gestion des Marques</h2>
+    <p>Gérez les marques disponibles dans votre magasin de téléphones.</p>
+  </div>
+
+  <div class="brands-grid">
+    <div class="brand-item" *ngFor="let marque of marques">
+      <div class="brand-logo">M</div>
+      <h3>{{ marque.nom }}</h3>
+      <p>{{ marque.description || 'Marque premium' }}</p>
+      <div>
+        <button class="btn btn-warning btn-sm me-1" (click)="edit(marque)">Modifier</button>
+        <button class="btn btn-danger btn-sm" (click)="delete(marque.id)">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add new brand form -->
+  <div class="card">
+    <h5>Ajouter une Marque</h5>
+    <div class="form-group">
+      <input [(ngModel)]="newMarque.nom" placeholder="Nom de la marque">
+    </div>
+    <div class="form-group">
+      <input [(ngModel)]="newMarque.description" placeholder="Description">
+    </div>
+    <button class="btn btn-success w-100" (click)="addMarque()">Ajouter</button>
+  </div>
+</div>
+

@@ -1,0 +1,50 @@
+.navbar {
+  display: flex;
+  justify-content: space-between; /* THIS is important */
+  align-items: center;
+
+  padding: 15px 40px;
+
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+  color: white;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* LEFT (LOGO) */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #facc15; /* yellow accent 🔥 */
+}
+
+/* RIGHT LINKS */
+.navbar-right {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar-right a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+/* hover */
+.navbar-right a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* active */
+.navbar-right a.active {
+  background: white;
+  color: #1e3a8a;
+}
