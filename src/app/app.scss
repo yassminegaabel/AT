@@ -1,0 +1,22 @@
+:root {
+  --primary: #3b82f6;
+  --primary-dark: #1e40af;
+
+  --bg: #f1f5f9;
+  --card: #ffffff;
+
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --radius: 14px;
+
+  --shadow: 0 10px 25px rgba(0,0,0,0.08);
+  --transition: 0.25s ease;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: var(--bg);
+  color: var(--text);
+}

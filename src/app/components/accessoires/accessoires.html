@@ -1,0 +1,134 @@
+
+<section class="dashboard-section">
+  <header class="page-header">
+    <div class="header-content">
+      <div>
+        <h1>Accessoires</h1>
+        <p class="subtitle">Gestion de l'inventaire</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-card">
+          <span class="stat-number">{{ totalItems() }}</span>
+          <span class="stat-label">Total</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <!-- Quick Add Panel -->
+    <div class="quick-add-panel">
+      <div class="card compact-card">
+        <div class="card-title">
+          <h3>{{ editMode ? 'Modifier l\'accessoire' : 'Ajout Rapide' }}</h3>
+          <button class="close-btn" (click)="reset()" aria-label="Fermer">×</button>
+        </div>
+
+        <form class="quick-form" (ngSubmit)="submit()">
+          <div class="input-group">
+            <label for="nom">Nom</label>
+            <input [(ngModel)]="form.nom" name="nom" required>
+          </div>
+
+          <div class="input-group dual">
+            <div>
+              <label for="prix">Prix (DT)</label>
+              <input [(ngModel)]="form.prix" name="prix">
+            </div>
+            <div>
+              <label for="stock">Stock</label>
+              <input [(ngModel)]="form.stock" name="stock">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="type">Type</label>
+            <input [(ngModel)]="form.type" name="type" required>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" class="btn btn-secondary" (click)="reset()">Annuler</button>
+            <button type="submit" class="btn btn-success" [disabled]="submitting">
+              {{ submitting ? 'En cours...' : (editMode ? 'Modifier' : 'Ajouter') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-container">
+      <div class="card full-width">
+        <div class="table-header">
+          <h2>Inventaire Complet</h2>
+
+          <div class="table-tools">
+
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" *ngIf="!loading(); else loadingTemplate">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Prix</th>
+                <th>Type</th>
+                <th>Stock</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of filteredAccessoires()">
+                <td>
+                  <div class="product-info">
+                    <div class="product-icon"></div>
+                    <div>
+                      <div class="product-name">{{a.nom}}</div>
+                      <div class="product-meta">{{a.type}}</div>
+                    </div>
+                  </div>
+                </td>
+                <td><strong>{{a.prix | number:'1.2-2'}} DT</strong></td>
+                <td>{{a.type}}</td>
+                <td>
+                  <span class="stock-indicator" [ngClass]="getStockClass(a.stock)">
+                    {{a.stock}}
+                  </span>
+                </td>
+                <td>
+                  <span class="status-badge" [ngClass]="getStatusClass(a.stock)">
+                    {{getStatusLabel(a.stock)}}
+                  </span>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-action edit" (click)="edit(a)" title="Modifier" aria-label="Modifier"></button>
+                    <button class="btn-action delete" 
+                              (click)="a.id && delete(a.id)" 
+                              title="Supprimer">
+                      </button>
+                    <button class="btn-action view" title="Voir détails" aria-label="Détails"></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr *ngIf="filteredAccessoires().length === 0">
+                <td colspan="6" class="empty-state">
+                  Aucun accessoire trouvé
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          
+          <ng-template #loadingTemplate>
+            <div class="loading-state">Chargement...</div>
+          </ng-template>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

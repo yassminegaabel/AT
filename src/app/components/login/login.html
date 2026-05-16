@@ -1,0 +1,58 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <!-- Header -->
+    <div class="login-header">
+      <h1>Phone<span>Shop</span></h1>
+      <p>Modern Phone Store</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button (click)="setMode('login')" [class.active]="mode==='login'">Login</button>
+      <button (click)="setMode('signup')" [class.active]="mode==='signup'">Signup</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form *ngIf="mode==='login'" (ngSubmit)="login()" class="form">
+
+      <input type="text" name="username"
+             [(ngModel)]="loginData.username"
+             placeholder="Username" required>
+
+      <input type="password" name="password"
+             [(ngModel)]="loginData.password"
+             placeholder="Password" required>
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <!-- SIGNUP -->
+    <form *ngIf="mode==='signup'" (ngSubmit)="signup()" class="form">
+
+      <input type="text" name="su-username"
+             [(ngModel)]="signupData.username"
+             placeholder="Username" required>
+
+      <input type="email" name="email"
+             [(ngModel)]="signupData.email"
+             placeholder="Email" required>
+
+      <input type="password" name="su-password"
+             [(ngModel)]="signupData.password"
+             placeholder="Password" required>
+
+      <input type="password" name="confirm"
+             [(ngModel)]="signupData.confirmPassword"
+             placeholder="Confirm Password" required>
+
+      <button type="submit"
+              [disabled]="signupData.password !== signupData.confirmPassword">
+        Create Account
+      </button>
+
+    </form>
+
+  </div>
+</div>

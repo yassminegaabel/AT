@@ -1,0 +1,64 @@
+
+<div class="categories-container">
+  <header class="page-header">
+    <h1>Gestion des Catégories</h1>
+    <p class="subtitle">Organisez vos produits par catégorie</p>
+  </header>
+
+  <!-- Formulaire Ajout / Modification -->
+  <div class="card category-form-card">
+    <h3>{{ editMode ? 'Modifier la catégorie' : 'Nouvelle Catégorie' }}</h3>
+    
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nom de la catégorie</label>
+        <input [(ngModel)]="form.nom" placeholder="Ex: Smartphones" required>
+      </div>
+      
+      <div class="form-group full">
+        <label>Description</label>
+        <textarea [(ngModel)]="form.description" 
+                  rows="3"
+                  placeholder="Description détaillée de la catégorie..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-secondary" (click)="resetForm()">Annuler</button>
+      <button class="btn btn-success" 
+              (click)="submit()" 
+              [disabled]="submitting">
+        {{ submitting ? 'En cours...' : (editMode ? 'Modifier' : 'Ajouter la catégorie') }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Liste des catégories -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Catégories existantes ({{ categories().length }})</h2>
+    </div>
+
+    <div class="categories-grid">
+      <div class="category-item" *ngFor="let cat of categories()">
+        <div class="category-content">
+          <h3>{{ cat.nom }}</h3>
+          <p>{{ cat.description }}</p>
+        </div>
+        
+        <div class="category-actions">
+          <button class="btn btn-warning btn-sm" (click)="edit(cat)">
+            Modifier
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="delete(cat.id!)">
+            Supprimer
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="categories().length === 0" class="empty-state">
+        Aucune catégorie trouvée.
+      </div>
+    </div>
+  </div>
+</div>
